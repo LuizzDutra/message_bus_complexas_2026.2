@@ -1,0 +1,13 @@
+[2026-11-08 18:06:35,765] DESKTOP-MLMNTUJ/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-08 18:06:38,813] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 18:07:38,383] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 550
+mensagens recebidas: 62513
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 18:07:38,676] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)

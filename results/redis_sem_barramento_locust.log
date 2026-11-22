@@ -1,0 +1,33 @@
+[2026-11-08 16:42:12,475] DESKTOP-MLMNTUJ/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-08 16:42:12,477] DESKTOP-MLMNTUJ/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-08 16:42:12,479] DESKTOP-MLMNTUJ/INFO/locust.runners: Ramping to 60 users at a rate of 10.00 per second
+[2026-11-08 16:42:12,480] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 16:42:17,672] DESKTOP-MLMNTUJ/INFO/locust.runners: All users spawned: {"ComplexasUser": 60} (60 total users)
+[2026-11-08 16:43:11,917] DESKTOP-MLMNTUJ/INFO/locust.main: --run-time limit reached, shutting down
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 60
+mensagens enviadas: 3450
+mensagens recebidas: 198525
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=20, instance-2=20, instance-3=20
+[2026-11-08 16:43:12,072] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+WS       conexao                                                                           60     0(0.00%) |     56      17     141     56 |    1.01        0.00
+WS       envio                                                                           3450     0(0.00%) |      0       0       6      0 |   58.16        0.00
+WS       latencia_ponta_a_ponta                                                        198525     0(0.00%) |     57       1     245     49 | 3346.73        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    202035     0(0.00%) |     56       0     245     48 | 3405.90        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+WS       conexao                                                                                56     63     85     86    110    130    140    140    140    140    140     60
+WS       envio                                                                                   0      0      0      0      0      0      0      0      2      7      7   3450
+WS       latencia_ponta_a_ponta                                                                 49     66     81     90    110    130    150    160    190    230    250 198525
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             48     66     80     89    110    130    150    160    190    230    250 202035
+

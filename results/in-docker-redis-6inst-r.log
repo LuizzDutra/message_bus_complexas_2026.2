@@ -1,0 +1,204 @@
+ Container complexas-loadtest-run-982b3c75e444 Creating 
+ Container complexas-loadtest-run-982b3c75e444 Created 
+[2026-11-08 23:18:14,858] 516001e40be6/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-08 23:18:14,916] 516001e40be6/INFO/locust.runners: 516001e40be6_c45b3c1dcf374c8fbe770bbcbf538d1b (index 0) reported as ready. 1 workers connected.
+[2026-11-08 23:18:14,917] 516001e40be6/INFO/locust.runners: 516001e40be6_72bcfdebc4114246a9561143ada78eb1 (index 1) reported as ready. 2 workers connected.
+[2026-11-08 23:18:14,917] 516001e40be6/INFO/locust.runners: 516001e40be6_a4a4c91924db4bb2a3057aaadd563427 (index 2) reported as ready. 3 workers connected.
+[2026-11-08 23:18:15,064] 516001e40be6/INFO/locust.runners: 516001e40be6_b28cd52fa3734830978cd5bdecd32104 (index 3) reported as ready. 4 workers connected.
+[2026-11-08 23:18:15,065] 516001e40be6/INFO/locust.runners: 516001e40be6_df11b95401f5439e9afe0c2a413d5ef3 (index 4) reported as ready. 5 workers connected.
+[2026-11-08 23:18:15,067] 516001e40be6/INFO/locust.runners: 516001e40be6_5ff5ab513df848df94f1ea26f7ba3f7f (index 5) reported as ready. 6 workers connected.
+[2026-11-08 23:18:15,071] 516001e40be6/INFO/locust.runners: 516001e40be6_23159d3068674cb9b1d66a12cd012d3e (index 6) reported as ready. 7 workers connected.
+[2026-11-08 23:18:15,075] 516001e40be6/INFO/locust.runners: 516001e40be6_6bac27ef247a4cb491289ded55df2c70 (index 7) reported as ready. 8 workers connected.
+[2026-11-08 23:18:15,078] 516001e40be6/INFO/locust.runners: 516001e40be6_5a64d279616f46abb2ef692617353934 (index 8) reported as ready. 9 workers connected.
+[2026-11-08 23:18:15,081] 516001e40be6/INFO/locust.runners: 516001e40be6_109f58e1fae5493d82d590315bf40dba (index 9) reported as ready. 10 workers connected.
+[2026-11-08 23:18:15,086] 516001e40be6/INFO/locust.runners: 516001e40be6_ba7327ef09e247d79488d332e81987a8 (index 10) reported as ready. 11 workers connected.
+[2026-11-08 23:18:15,089] 516001e40be6/INFO/locust.runners: 516001e40be6_d9a99d04f06c4e7883b77f2e008a9c0d (index 11) reported as ready. 12 workers connected.
+[2026-11-08 23:18:15,917] 516001e40be6/INFO/locust.main: Run time limit set to 120 seconds
+[2026-11-08 23:18:15,918] 516001e40be6/INFO/locust.runners: Sending spawn jobs of 120 users at 10.00 spawn rate to 12 ready workers
+[2026-11-08 23:18:16,022] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message
+[2026-11-08 23:18:16,022] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message
+[2026-11-08 23:18:16,024] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message
+[2026-11-08 23:18:16,030] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message
+[2026-11-08 23:18:16,035] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message
+[2026-11-08 23:18:16,035] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message
+[2026-11-08 23:18:16,034] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message
+[2026-11-08 23:18:16,058] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message
+[2026-11-08 23:18:16,059] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message
+[2026-11-08 23:18:16,062] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message
+[2026-11-08 23:18:17,009] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-5:8000/ws/message, ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message
+[2026-11-08 23:18:17,019] 516001e40be6/INFO/loadtest: locust alternando entre 6 URL(s): ws://instance-6:8000/ws/message, ws://instance-1:8000/ws/message, ws://instance-2:8000/ws/message, ws://instance-3:8000/ws/message, ws://instance-4:8000/ws/message, ws://instance-5:8000/ws/message
+[2026-11-08 23:18:27,154] 516001e40be6/INFO/locust.runners: All users spawned: {"ComplexasUser": 120} (120 total users)
+[2026-11-08 23:20:15,913] 516001e40be6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-08 23:20:15,914] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,915] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 23:20:15,916] 516001e40be6/INFO/locust.runners: Got quit message from master, shutting down...
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1142
+mensagens recebidas: 133347
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=1, instance-4=1, instance-5=2, instance-6=2[2026-11-08 23:20:15,978] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+
+[2026-11-08 23:20:15,978] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_ba7327ef09e247d79488d332e81987a8' (index 10) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1148
+mensagens recebidas: 133808
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=2, instance-4=1, instance-5=1, instance-6=2=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1140
+mensagens recebidas: 133190
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=1, instance-4=1, instance-5=2, instance-6=2
+[2026-11-08 23:20:15,979] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1144
+mensagens recebidas: 133464
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=1, instance-2=1, instance-3=2, instance-4=2, instance-5=2, instance-6=2
+[2026-11-08 23:20:15,980] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1146
+mensagens recebidas: 133418
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=1, instance-2=2, instance-3=2, instance-4=2, instance-5=2, instance-6=1
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1148
+mensagens recebidas: 133762
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=1, instance-2=1, instance-3=2, instance-4=2, instance-5=2, instance-6=2
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1146
+mensagens recebidas: 133626
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=1, instance-2=2, instance-3=2, instance-4=2, instance-5=2, instance-6=1
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1150
+mensagens recebidas: 134001
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=1, instance-3=1, instance-4=2, instance-5=2, instance-6=2
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1142
+mensagens recebidas: 133493
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=2, instance-4=2, instance-5=1, instance-6=1
+[2026-11-08 23:20:15,981] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,981] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,981] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,982] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,982] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,982] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,981] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_a4a4c91924db4bb2a3057aaadd563427' (index 2) quit. 0 workers ready.
+[2026-11-08 23:20:15,985] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_df11b95401f5439e9afe0c2a413d5ef3' (index 4) quit. 0 workers ready.
+[2026-11-08 23:20:15,985] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_5ff5ab513df848df94f1ea26f7ba3f7f' (index 5) quit. 0 workers ready.
+[2026-11-08 23:20:15,985] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_c45b3c1dcf374c8fbe770bbcbf538d1b' (index 0) quit. 0 workers ready.
+[2026-11-08 23:20:15,986] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_5a64d279616f46abb2ef692617353934' (index 8) quit. 0 workers ready.
+[2026-11-08 23:20:15,986] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_72bcfdebc4114246a9561143ada78eb1' (index 1) quit. 0 workers ready.
+[2026-11-08 23:20:15,986] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_109f58e1fae5493d82d590315bf40dba' (index 9) quit. 0 workers ready.
+[2026-11-08 23:20:15,986] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_6bac27ef247a4cb491289ded55df2c70' (index 7) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1144
+mensagens recebidas: 133489
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=1, instance-3=1, instance-4=2, instance-5=2, instance-6=2
+[2026-11-08 23:20:15,993] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:15,995] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_b28cd52fa3734830978cd5bdecd32104' (index 3) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1151
+mensagens recebidas: 133807
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=2, instance-4=2, instance-5=1, instance-6=1
+[2026-11-08 23:20:16,048] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_23159d3068674cb9b1d66a12cd012d3e' (index 6) quit. 0 workers ready.
+[2026-11-08 23:20:16,047] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:16,056] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 23:20:16,059] 516001e40be6/INFO/locust.runners: Worker '516001e40be6_d9a99d04f06c4e7883b77f2e008a9c0d' (index 11) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 1147
+mensagens recebidas: 133306
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=2, instance-2=2, instance-3=2, instance-4=1, instance-5=1, instance-6=2
+[2026-11-08 23:20:16,060] 516001e40be6/INFO/locust.runners: The last worker quit, stopping test.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 0
+mensagens enviadas: 0
+mensagens recebidas: 0
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+[2026-11-08 23:20:16,917] 516001e40be6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+WS       conexao                                                                          120     0(0.00%) |     41       2     234     17 |    1.00        0.00
+WS       envio                                                                          13748     0(0.00%) |      0       0      39      0 |  114.44        0.00
+WS       latencia_barramento                                                          1602711     0(0.00%) |     69       0     312     58 | 13341.37        0.00
+WS       latencia_ponta_a_ponta                                                       1602711     0(0.00%) |     71       0     314     60 | 13341.37        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                   3219290     0(0.00%) |     70       0     314     59 | 26798.19        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+WS       conexao                                                                                17     33     63     77    130    160    170    220    230    230    230    120
+WS       envio                                                                                   0      0      0      0      0      1      3      5     19     40     40  13748
+WS       latencia_barramento                                                                    58     84    100    120    150    170    200    210    260    290    310 1602711
+WS       latencia_ponta_a_ponta                                                                 60     86    100    120    150    180    200    220    260    290    310 1602711
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             59     85    100    120    150    170    200    220    260    290    310 3219290
+

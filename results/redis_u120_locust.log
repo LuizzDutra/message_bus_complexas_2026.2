@@ -1,0 +1,37 @@
+[2026-11-08 16:36:38,060] DESKTOP-MLMNTUJ/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-08 16:36:38,061] DESKTOP-MLMNTUJ/INFO/locust.main: Run time limit set to 120 seconds
+[2026-11-08 16:36:38,062] DESKTOP-MLMNTUJ/INFO/locust.runners: Ramping to 120 users at a rate of 20.00 per second
+[2026-11-08 16:36:38,063] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 16:36:43,742] DESKTOP-MLMNTUJ/INFO/locust.runners: All users spawned: {"ComplexasUser": 120} (120 total users)
+[2026-11-08 16:37:00,766] DESKTOP-MLMNTUJ/WARNING/root: CPU usage above 90%! This may constrain your throughput and may even give inconsistent response time measurements! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+[2026-11-08 16:38:39,765] DESKTOP-MLMNTUJ/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-08 16:38:41,003] DESKTOP-MLMNTUJ/WARNING/locust.runners: CPU usage was too high at some point during the test! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 120
+mensagens enviadas: 12200
+mensagens recebidas: 1411314
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=40, instance-2=40, instance-3=40
+[2026-11-08 16:38:41,003] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+WS       conexao                                                                          120     0(0.00%) |    132       8     329    120 |    0.98        0.00
+WS       envio                                                                          12200     0(0.00%) |      0       0       1      0 |   99.28        0.00
+WS       latencia_barramento                                                          1411314     0(0.00%) |   1160       0    2638   1100 | 11485.08        0.00
+WS       latencia_ponta_a_ponta                                                       1411314     0(0.00%) |   1163       1    2657   1100 | 11485.08        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                   2834948     0(0.00%) |   1157       0    2657   1100 | 23070.42        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+WS       conexao                                                                               120    180    200    200    220    310    310    320    330    330    330    120
+WS       envio                                                                                   0      0      0      0      0      0      0      0      1      1      2  12200
+WS       latencia_barramento                                                                  1100   1500   1700   1900   2100   2200   2300   2400   2500   2600   2600 1411314
+WS       latencia_ponta_a_ponta                                                               1100   1500   1700   1900   2100   2300   2300   2400   2500   2600   2700 1411314
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1100   1500   1700   1900   2100   2200   2300   2400   2500   2600   2700 2834948
+

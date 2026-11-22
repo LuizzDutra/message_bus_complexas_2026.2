@@ -13,7 +13,7 @@ __pycache__/
 htmlcov/
 
 # Resultados do teste de carga
-results/
+#results/
 
 
 /.reasonix/

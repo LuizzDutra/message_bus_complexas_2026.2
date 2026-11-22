@@ -1,0 +1,202 @@
+[2026-11-08 17:54:58,148] DESKTOP-MLMNTUJ/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-08 17:54:58,195] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_bc391cf5f3a54a8fac46dd739da13514 (index 0) reported as ready. 1 workers connected.
+[2026-11-08 17:54:58,196] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_b34d4dc8f26e4731845c1149109184f7 (index 1) reported as ready. 2 workers connected.
+[2026-11-08 17:54:58,197] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_8464ac1c64a245729539661cf5698614 (index 2) reported as ready. 3 workers connected.
+[2026-11-08 17:54:58,197] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_f175269e08d74643938e3417a7e364b0 (index 3) reported as ready. 4 workers connected.
+[2026-11-08 17:54:58,357] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_669e87749ef249069e050c230559394b (index 4) reported as ready. 5 workers connected.
+[2026-11-08 17:54:58,357] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_30a25e2cec7e49838774bc21478c2192 (index 5) reported as ready. 6 workers connected.
+[2026-11-08 17:54:58,359] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_5d3b507d42b04162979533ea3f581fc9 (index 6) reported as ready. 7 workers connected.
+[2026-11-08 17:54:58,362] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_092fa97ae56040eea150579b38716890 (index 7) reported as ready. 8 workers connected.
+[2026-11-08 17:54:58,364] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_4a2a917885d1417f93dd4abc7ca0e27a (index 8) reported as ready. 9 workers connected.
+[2026-11-08 17:54:58,365] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_cd57da1ca1164d7ab2210bf5da49860f (index 9) reported as ready. 10 workers connected.
+[2026-11-08 17:54:58,369] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_68c652185b0c45469bf155052ae0e9db (index 10) reported as ready. 11 workers connected.
+[2026-11-08 17:54:58,372] DESKTOP-MLMNTUJ/INFO/locust.runners: DESKTOP-MLMNTUJ_1837136673cd44358a6acd5fd42c32f1 (index 11) reported as ready. 12 workers connected.
+[2026-11-08 17:54:59,196] DESKTOP-MLMNTUJ/INFO/locust.main: Run time limit set to 90 seconds
+[2026-11-08 17:54:59,197] DESKTOP-MLMNTUJ/INFO/locust.runners: Sending spawn jobs of 120 users at 10.00 spawn rate to 12 ready workers
+[2026-11-08 17:54:59,293] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,295] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,296] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,298] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,300] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,301] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,301] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,302] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,306] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:54:59,332] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:55:00,293] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:55:00,298] DESKTOP-MLMNTUJ/INFO/loadtest: locust alternando entre 3 URL(s): ws://127.0.0.1:8000/ws/message, ws://127.0.0.1:8001/ws/message, ws://127.0.0.1:8002/ws/message
+[2026-11-08 17:55:10,324] DESKTOP-MLMNTUJ/INFO/locust.runners: All users spawned: {"ComplexasUser": 120} (120 total users)
+[2026-11-08 17:56:29,191] DESKTOP-MLMNTUJ/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,193] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-11-08 17:56:29,194] DESKTOP-MLMNTUJ/INFO/locust.runners: Got quit message from master, shutting down...
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 842
+mensagens recebidas: 97962
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 840
+mensagens recebidas: 97829
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 840
+mensagens recebidas: 97841
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,259] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_b34d4dc8f26e4731845c1149109184f7' (index 1) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 848
+mensagens recebidas: 98267
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,262] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,262] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,263] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 850
+mensagens recebidas: 98281
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,267] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,265] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,265] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_cd57da1ca1164d7ab2210bf5da49860f' (index 9) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 844
+mensagens recebidas: 98034
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,275] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 842
+mensagens recebidas: 97966
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 846
+mensagens recebidas: 98105
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,274] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_30a25e2cec7e49838774bc21478c2192' (index 5) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 848
+mensagens recebidas: 98241
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,288] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,285] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,290] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_f175269e08d74643938e3417a7e364b0' (index 3) quit. 0 workers ready.
+[2026-11-08 17:56:29,291] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_4a2a917885d1417f93dd4abc7ca0e27a' (index 8) quit. 0 workers ready.
+[2026-11-08 17:56:29,291] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_5d3b507d42b04162979533ea3f581fc9' (index 6) quit. 0 workers ready.
+[2026-11-08 17:56:29,292] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_1837136673cd44358a6acd5fd42c32f1' (index 11) quit. 0 workers ready.
+[2026-11-08 17:56:29,286] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 850
+mensagens recebidas: 98332
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,293] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_8464ac1c64a245729539661cf5698614' (index 2) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 847
+mensagens recebidas: 98110
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,309] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,312] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+[2026-11-08 17:56:29,313] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_bc391cf5f3a54a8fac46dd739da13514' (index 0) quit. 0 workers ready.
+[2026-11-08 17:56:29,324] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_092fa97ae56040eea150579b38716890' (index 7) quit. 0 workers ready.
+[2026-11-08 17:56:29,327] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_669e87749ef249069e050c230559394b' (index 4) quit. 0 workers ready.
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 10
+mensagens enviadas: 853
+mensagens recebidas: 98083
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+conexoes por instancia: instance-1=4, instance-2=3, instance-3=3
+[2026-11-08 17:56:29,333] DESKTOP-MLMNTUJ/INFO/locust.runners: Worker 'DESKTOP-MLMNTUJ_68c652185b0c45469bf155052ae0e9db' (index 10) quit. 0 workers ready.
+[2026-11-08 17:56:29,337] DESKTOP-MLMNTUJ/INFO/locust.runners: The last worker quit, stopping test.
+[2026-11-08 17:56:29,335] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+=== Resumo do teste de carga (contadores deste processo) ===
+conexoes criadas: 0
+mensagens enviadas: 0
+mensagens recebidas: 0
+mensagens perdidas por lacuna: 0 (0.000%)
+mensagens repetidas/fora de ordem: 0
+falhas de conexao: 0
+falhas de envio: 0
+[2026-11-08 17:56:30,196] DESKTOP-MLMNTUJ/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+WS       conexao                                                                          120     0(0.00%) |     13       2      66      9 |    1.33        0.00
+WS       envio                                                                          10150     0(0.00%) |      0       0       9      0 |  112.62        0.00
+WS       latencia_barramento                                                          1177051     0(0.00%) |     98       0     416     95 | 13060.34        0.00
+WS       latencia_ponta_a_ponta                                                       1177051     0(0.00%) |    101       0     447     98 | 13060.34        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                   2364372     0(0.00%) |     99       0     447     96 | 26234.64        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+WS       conexao                                                                                 9     15     17     19     26     47     52     52     66     66     66    120
+WS       envio                                                                                   0      0      0      0      0      0      0      1      6      9      9  10150
+WS       latencia_barramento                                                                    95    120    140    150    170    200    250    300    380    400    420 1177051
+WS       latencia_ponta_a_ponta                                                                 98    130    140    150    180    200    250    300    400    430    450 1177051
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             96    120    140    150    170    200    250    300    390    420    450 2364372
+
