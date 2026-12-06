@@ -1,0 +1,73 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[{AIO-PIKA CONTRIBUTORS} 2026]{aiopika}
+\abntrefinfo{{AIO-PIKA CONTRIBUTORS}}{{AIO-PIKA CONTRIBUTORS}}{2026}
+{{AIO-PIKA CONTRIBUTORS}. \emph{aio-pika Documentation}. 2026. Documentação
+  online.
+Dispon{\'\i}vel em: \url{https://aio-pika.readthedocs.io/}. Acesso em: 8 nov.
+  2026.}
+
+\bibitem[Dean e Barroso 2013]{dean2013tail}
+\abntrefinfo{Dean e Barroso}{DEAN; BARROSO}{2013}
+{DEAN, J.; BARROSO, L.~A. The tail at scale.
+\emph{Communications of the ACM}, v.~56, n.~2, p. 74--80, 2013.}
+
+\bibitem[{DOCKER INC.} 2026]{dockercompose}
+\abntrefinfo{{DOCKER INC.}}{{DOCKER INC.}}{2026}
+{{DOCKER INC.} \emph{Docker Compose Documentation}. 2026. Documentação
+  online.
+Dispon{\'\i}vel em: \url{https://docs.docker.com/compose/}. Acesso em: 8 nov.
+  2026.}
+
+\bibitem[Fette e Melnikov 2011]{rfc6455}
+\abntrefinfo{Fette e Melnikov}{FETTE; MELNIKOV}{2011}
+{FETTE, I.; MELNIKOV, A. \emph{The {WebSocket} Protocol}. 2011. RFC 6455,
+  Internet Engineering Task Force.
+Dispon{\'\i}vel em: \url{https://www.rfc-editor.org/rfc/rfc6455}. Acesso em: 8
+  nov. 2026.}
+
+\bibitem[Kleppmann 2017]{kleppmann2017}
+\abntrefinfo{Kleppmann}{KLEPPMANN}{2017}
+{KLEPPMANN, M. \emph{Designing Data-Intensive Applications}. Sebastopol:
+  O'Reilly Media, 2017.
+ISBN 978-1-4493-7332-0.}
+
+\bibitem[{LOCUST TEAM} 2026]{locust}
+\abntrefinfo{{LOCUST TEAM}}{{LOCUST TEAM}}{2026}
+{{LOCUST TEAM}. \emph{Locust Documentation}. 2026. Documentação online.
+Dispon{\'\i}vel em: \url{https://docs.locust.io/}. Acesso em: 8 nov. 2026.}
+
+\bibitem[{RABBITMQ TEAM} 2026a]{rabbitmq_amqp}
+\abntrefinfo{{RABBITMQ TEAM}}{{RABBITMQ TEAM}}{2026a}
+{{RABBITMQ TEAM}. \emph{AMQP 0-9-1 Model Explained}. 2026a. Documentação
+  online.
+Dispon{\'\i}vel em: \url{https://www.rabbitmq.com/docs/amqp}. Acesso em: 8 nov.
+  2026.}
+
+\bibitem[{RABBITMQ TEAM} 2026b]{rabbitmq_pubsub}
+\abntrefinfo{{RABBITMQ TEAM}}{{RABBITMQ TEAM}}{2026b}
+{{RABBITMQ TEAM}. \emph{RabbitMQ Tutorials: Publish/Subscribe}. 2026b.
+  Documentação online.
+Dispon{\'\i}vel em:
+  \url{https://www.rabbitmq.com/docs/tutorials/tutorial-three-python}. Acesso
+  em: 8 nov. 2026.}
+
+\bibitem[Ramírez 2026]{fastapi}
+\abntrefinfo{Ramírez}{RAMíREZ}{2026}
+{RAMíREZ, S. \emph{FastAPI Documentation}. 2026. Documentação online.
+Dispon{\'\i}vel em: \url{https://fastapi.tiangolo.com/}. Acesso em: 8 nov.
+  2026.}
+
+\bibitem[{REDIS LTD.} 2026]{redis_pubsub}
+\abntrefinfo{{REDIS LTD.}}{{REDIS LTD.}}{2026}
+{{REDIS LTD.} \emph{Redis Pub/Sub}. 2026. Documentação online.
+Dispon{\'\i}vel em:
+  \url{https://redis.io/docs/latest/develop/interact/pubsub/}. Acesso em: 8
+  nov. 2026.}
+
+\end{thebibliography}

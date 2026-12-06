@@ -1,0 +1,560 @@
+% =====================================================================
+%  Trabalho de Conclusão de Curso (ABNT NBR 14724)
+%  Compile com: latexmk -pdf paper.tex
+%  Baseado em abntex2-modelo-trabalho-academico.tex
+% =====================================================================
+\documentclass[
+  12pt,
+  oneside,          % para impressão frente/verso, use twoside,openright
+  a4paper,
+  chapter=TITLE,       % capítulos em maiúsculas (NBR 14724)
+  english,
+  brazilian,
+]{abntex2}
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\usepackage[alf]{abntex2cite}
+
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+
+\hypersetup{
+  pdftitle={Redis Pub/Sub e RabbitMQ como Barramento de Eventos para WebSockets},
+  pdfauthor={Luiz Dutra},
+  pdfsubject={Trabalho de Conclusão de Curso},
+  pdfkeywords={WebSocket, Redis, RabbitMQ, teste de carga, latência},
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  bookmarksdepth=4
+}
+
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+\OnehalfSpacing
+
+\titulo{Redis Pub/Sub e RabbitMQ como Barramento de Eventos para WebSockets:
+        um Estudo Comparativo de Latência, Escala e Perda}
+\autor{Luiz Henrique Dutra Nascimento}
+\local{Recife}
+\data{2026}
+\orientador{Prof. Dr. Marcelo Gama da Silva}
+\instituicao{Universidade Federal Rural de Pernambuco\par
+            Curso de Bacharelado em Ciência da Computação}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\preambulo{Trabalho de Conclusão de Curso apresentado ao Curso de Bacharelado em
+Ciência da Computação da Universidade Federal Rural de Pernambuco, como requisito
+parcial para a obtenção do título de Bacharel em Ciência da Computação.}
+
+% Capa do TCC: o \imprimircapa padrao do abntex2 imprime apenas autor, titulo,
+% local e data. Esta versao acrescenta a instituicao no topo.
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \ABNTEXchapterfont\large\imprimirinstituicao
+    \vfill
+    \ABNTEXchapterfont\large\imprimirautor
+    \vfill
+    \begin{center}
+      \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
+    \end{center}
+    \vfill
+    \large\imprimirlocal
+    \par
+    \large\imprimirdata
+    \vspace*{1cm}
+  \end{capa}
+}
+
+\begin{document}
+\selectlanguage{brazilian}
+\frenchspacing
+
+\renewcommand{\contentsname}{SUMÁRIO}
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
+\renewcommand{\listtablename}{LISTA DE TABELAS}
+
+% =====================================================================
+% ELEMENTOS PRÉ-TEXTUAIS
+% =====================================================================
+\imprimircapa
+\imprimirfolhaderosto*
+
+
+\setlength{\absparsep}{18pt}
+\renewcommand{\resumoname}{RESUMO}
+\begin{resumo}
+Servidores WebSocket mantêm estado por conexão e, ao serem escalados horizontalmente,
+precisam de um barramento de eventos para entregar mensagens entre instâncias. Este
+artigo compara Redis Pub/Sub e RabbitMQ nesse papel em um protótipo FastAPI. Medimos
+latência ponta a ponta e latência do barramento, vazão, perda, duplicidade e consumo de
+CPU e memória com 120 usuários, 3 e 6 instâncias e três repetições, mantendo o gerador de
+carga dentro da rede Docker para eliminar o encaminhamento de portas do host. Com 3
+instâncias, o Redis apresentou p50 de 97~ms e p95 de 210~ms, contra 150~ms e 260~ms do
+RabbitMQ. Ao dobrar para 6 instâncias, o Redis caiu para 60/180~ms, enquanto o RabbitMQ
+permaneceu em 150/260~ms. O gerador consumiu cerca de dois núcleos e foi o maior consumidor
+isolado, de modo que os valores absolutos não representam a capacidade máxima do servidor.
+Os resultados indicam que o Redis é mais adequado a fan-out efêmero e de baixa latência,
+enquanto o RabbitMQ oferece durabilidade e recuperação do broker a um custo de latência que
+não se reduz com mais instâncias neste cenário.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Palavras-chave}: WebSocket; barramento de eventos; Redis; RabbitMQ;\\
+teste de carga; latência.
+\end{resumo}
+
+\begin{resumo}[ABSTRACT]
+\begin{otherlanguage*}{english}
+WebSocket servers keep per-connection state and, when scaled horizontally, need an event
+bus to deliver messages across instances. This article compares Redis Pub/Sub and RabbitMQ
+in that role in a FastAPI prototype. We measured end-to-end and bus latency, throughput,
+loss, duplication, and CPU and memory usage with 120 users, 3 and 6 instances, and three
+repetitions, keeping the load generator inside the Docker network to eliminate host port
+forwarding. With 3 instances, Redis showed a p50 of 97~ms and a p95 of 210~ms, versus
+150~ms and 260~ms for RabbitMQ. Doubling to 6 instances reduced Redis to 60/180~ms, while
+RabbitMQ remained at 150/260~ms. The generator consumed about two cores and was the largest
+single consumer, so the absolute values do not represent the server's maximum capacity.
+The results indicate that Redis is better suited to low-latency ephemeral fan-out, while
+RabbitMQ provides durability and broker recovery at a latency cost that does not decrease
+with more instances in this scenario.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Keywords}: WebSocket; event bus; Redis; RabbitMQ; load testing; latency.
+\end{otherlanguage*}
+\end{resumo}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\clearpage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\clearpage
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\clearpage
+
+% =====================================================================
+% ELEMENTOS TEXTUAIS
+% =====================================================================
+\textual
+
+\chapter{Introdução}\label{cap:introducao}
+
+O protocolo WebSocket~\cite{rfc6455} permite que cliente e servidor estabeleçam uma conexão bidirecional duradoura. Em aplicações de bate-papo, colaboração e notificações, o servidor guarda uma conexão por usuário, e ao ocorrer o envio de mensagem pelo cliente, é necessário entregá-la aos demais clientes. Um único servidor consegue realizar a distribuição mantendo localmente o registro de conexões ativas. Ao escalar horizontalmente um serviço, estabelecendo instâncias de réplica do servidor, cada instância possui apenas o registro das conexões que aceitou, logo, um evento na instância~A não alcança os clientes da instância~B sem um mecanismo extra.
+
+Duas soluções comuns para esse problema são o Redis Pub/Sub e o RabbitMQ. O Redis
+Pub/Sub~\cite{redis_pubsub} é simples e de baixa latência: a instância publica o evento em
+um canal e todas as instâncias inscritas o recebem. Não há persistência nem confirmação de
+entrega, então a semântica é \emph{at-most-once}. O RabbitMQ~\cite{rabbitmq_pubsub} usa uma
+exchange do tipo \emph{fanout} e uma fila durável por instância, com confirmação manual
+após a entrega local; a semântica é \emph{at-least-once}, com possibilidade de duplicatas.
+A escolha entre os dois envolve um compromisso entre latência, simplicidade operacional e
+garantias de entrega, mas faltam medições comparativas no contexto específico de fan-out
+WebSocket.
+
+Este trabalho explora e analisa a aplicação destas duas soluções através de um servidor mínimo de testes em FastAPI, utilizando um endpoint websocket para broadcast, e implementando as duas variações de barramento. Um gerador de carga Locust~\cite{locust} foi utilizado para abrir conexões WebSocket, enviar mensagens em uma taxa controlada e medir a latência entre clientes. As contribuições são: (i) um protótipo aberto e
+reproduzível; (ii) um \emph{harness} de carga que mede latência ponta a ponta, latência do
+barramento, perda por lacuna de sequência e consumo de recursos; (iii) uma comparação entre
+Redis e RabbitMQ com 3 e 6 instâncias; (iv) uma análise do efeito da escala horizontal e da
+queda do broker; e (v) uma discussão explícita das ameaças à validade, incluindo o custo de
+CPU do próprio gerador.
+
+O restante do trabalho está organizado da seguinte forma. 
+O capítulo~\ref{cap:fundamentacao} apresenta os conceitos e os mecanismos dos dois barramentos. 
+O capítulo~\ref{cap:arquitetura} descreve o protótipo e o ambiente de execução. 
+O capítulo~\ref{cap:metodologia} detalha a carga, as métricas e os cenários. 
+O capítulo~\ref{cap:resultados} apresenta os resultados. 
+O capítulo~\ref{cap:discussao} discute as implicações práticas.
+O capítulo~\ref{cap:ameacas} trata das ameaças à validade.
+O capítulo~\ref{cap:conclusao} conclui.
+
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+
+\section{WebSocket e fan-out entre instâncias}
+
+O protocolo WebSocket~\cite{rfc6455} começa com um \emph{handshake} HTTP e, depois dele, mantém a mesma conexão TCP aberta para troca de mensagens nos dois sentidos. Diferente de uma requisição HTTP comum, que encerra a conexão depois da resposta, a conexão WebSocket continua disponível enquanto cliente e servidor quiserem, o que permite ao servidor enviar um evento sem que o cliente tenha pedido nada. Em aplicações de bate-papo, edição colaborativa e notificação, essa característica é o que torna a atualização quase imediata, sem \emph{polling}.
+
+Para usar as conexões que aceitou, o servidor precisa guardar referências a elas. No caso mais simples esse registro é um dicionário em memória, com um identificador por conexão, e enviar para um usuário é consultar esse dicionário. O registro é local ao processo: quando ele reinicia, todas as conexões que mantinha caem junto e o cliente precisa reconectar. É essa dependência entre conexão e processo que cria o problema de escala discutido a seguir.
+
+Com uma única instância, o broadcast resolve o caso. O evento chega pelo \emph{socket} do remetente e a instância escreve nos demais \emph{sockets} que mantém. Ao replicar o servidor, cada instância passa a conhecer somente as conexões que aceitou, e o broadcast local deixa de alcançar o usuário conectado a outra réplica. O caminho usual é publicar o evento em um barramento comum e deixar que cada instância entregue o que recebeu às suas conexões locais.
+
+O custo desse arranjo cresce rápido com o número de usuários. Se cada um dos $N$ usuários envia $R$ mensagens por segundo e todas são repassadas aos demais, o total de entregas por segundo é
+
+\begin{equation}
+  D_{\text{total}} = R \, N \, (N-1),
+  \label{eq:total}
+\end{equation}
+\begin{equation}
+  D_{\text{inst}} = \frac{R \, N \, (N-1)}{K}.
+  \label{eq:inst}
+\end{equation}
+
+Em que $D_{\text{total}}$ é o número total de entregas por segundo e $D_{\text{inst}}$ é a parcela que cabe a cada uma das $K$ instâncias. O crescimento é quadrático no número de usuários e dividido entre as instâncias, o que faz do fan-out um cenário exigente para qualquer barramento: o custo não está na mensagem publicada, mas na entrega local a muitas conexões ao mesmo tempo. Para o cenário principal deste trabalho ($N=120$, $R=1$, $K=3$), as equações preveem 14.280 entregas/s no total e 4.760 por instância; as execuções ficaram em torno de 13,4~mil e 4,5~mil, pouco abaixo porque a taxa oferecida ficou em 114,4~mensagens/s.
+
+\section{Redis Pub/Sub}
+
+O Redis Pub/Sub~\cite{redis_pubsub} é a forma mais direta de trocar mensagens entre processos que já conversam com o Redis. O publicador envia o conteúdo para um canal e o servidor repassa para todos os clientes inscritos naquele canal no instante da publicação. Não há fila, persistência nem confirmação de recebimento: se uma instância estiver desconectada, o que foi publicado naquele intervalo não chega até ela. A semântica é \emph{at-most-once}, ou seja, a mensagem chega zero ou uma vez, nunca duas.
+
+No protótipo, cada instância abre uma conexão dedicada e mantém uma tarefa de \texttt{SUBSCRIBE} no canal configurado. Essa conexão é separada das demais porque o comando bloqueia o cliente para outros usos. Ao receber um evento, a tarefa faz o fan-out local e retira o remetente da lista de destinatários, para que ele não receba de volta a mensagem que acabou de enviar.
+
+Se a conexão com o Redis cair, a tarefa tenta reconectar depois de um segundo. Tudo o que foi publicado nessa janela é perdido, porque não existe estrutura no servidor que guarde a mensagem para quem chegar depois; é o mesmo motivo pelo qual a semântica é \emph{at-most-once}, agora visto do lado da falha. O custo disso é o preço da simplicidade: o Redis não interpreta o conteúdo que distribui, apenas copia bytes para os inscritos, e por isso a CPU do broker fica perto de zero mesmo com milhares de entregas por segundo. As garantias de entrega e o compromisso entre consistência e disponibilidade em sistemas de mensagens são discutidos por \citeonline{kleppmann2017}.
+
+\section{RabbitMQ}
+
+O RabbitMQ~\cite{rabbitmq_amqp} é um broker no sentido mais tradicional: o produtor publica em uma \emph{exchange}, a \emph{exchange} copia a mensagem para as filas ligadas a ela e cada consumidor lê da sua fila. No protótipo, cada instância declara uma fila durável cujo nome é formado pelo prefixo \texttt{complexas.} e pelo identificador da instância, e faz o \emph{bind} dessa fila em uma \emph{exchange} do tipo \emph{fanout}. Como o \emph{fanout} ignora a chave de roteamento e entrega para todas as filas vinculadas, uma publicação vira uma cópia por instância, que é exatamente o fan-out pretendido.
+
+O consumidor usa \texttt{prefetch\_count=1} e confirmação manual: a mensagem recebe \emph{ack} somente depois de ser entregue às conexões locais e, se a entrega falhar, volta para a fila por meio de \emph{nack} com \emph{requeue}. A semântica é \emph{at-least-once}, e uma mensagem pode ser entregue duas vezes quando a falha acontece entre a entrega e o \emph{ack}. O cliente AMQP usado no protótipo é o aio-pika~\cite{aiopika}.
+
+A fila durável e a reconexão automática do cliente permitem que consumidor e backlog sobrevivam a uma reinicialização do broker: o que já estava enfileirado continua lá e é entregue quando o consumidor volta. O preço é maior. Cada mensagem é gravada, roteada para $K$ filas, confirmada e apagada, e o broker mantém estado em memória e em disco; nas medições isso aparece como latência maior e como CPU e memória bem acima das do Redis.
+
+\section{Latência de cauda}
+
+A média de uma distribuição de latência diz pouco sobre o que o usuário sente. Em um sistema interativo, um único evento muito lento é percebido e poucos eventos assim já bastam para estragar a experiência de quem está esperando, de modo que a cauda (p95 e p99) costuma ser mais informativa que a mediana~\cite{dean2013tail}. Por isso este trabalho reporta p50, p95 e p99, além do máximo observado em cada execução.
+
+O p99 pede cuidado na leitura. Nas execuções principais houve cerca de 1,6 milhão de entregas, então 1\% da amostra ainda são mais de 15 mil eventos, e eles se concentram nos primeiros segundos de conexão e nos picos de CPU do host. Os valores de cauda devem ser lidos como indicativo do comportamento do sistema, não como um limite que o servidor garante.
+
+\chapter{Arquitetura e implementação}\label{cap:arquitetura}
+
+O protótipo é uma aplicação Python~3.11 com FastAPI~\cite{fastapi} sobre Uvicorn, organizada em torno de um \texttt{ConnectionManager} por processo. O gerenciador guarda o registro das conexões WebSocket locais e oferece as operações de envio, de broadcast e de desconexão, e é a única estrutura compartilhada entre as rotas da aplicação. O endpoint \texttt{/ws/message} aceita a conexão, registra o cliente e passa a ler os frames de texto que chegam. Frames binários não são tratados, porque o gerador envia apenas JSON; um sistema real teria de decidir o que fazer com eles.
+
+Cada evento é embrulhado em um envelope JSON com cinco campos: \texttt{type}, \texttt{connection\_id}, \texttt{instance\_id}, \texttt{server\_timestamp} e \texttt{payload}. Se o frame recebido for JSON, o objeto decodificado inteiro vira o \texttt{payload}; se for texto solto, o próprio texto ocupa o campo. O \texttt{server\_timestamp} é gravado no instante em que a instância recebe o evento e serve para separar a latência de ingestão da latência de barramento mais entrega local. O \texttt{connection\_id} é gerado por conexão e é o que permite à instância de origem tirar o remetente do fan-out, inclusive quando o evento retorna pelo barramento.
+
+A função \texttt{publish()} serializa o envelope e entrega ao transporte escolhido: no modo local faz o broadcast direto, e com barramento publica no Redis ou no RabbitMQ e retorna. A função \texttt{deliver()} é chamada pela tarefa que escuta o barramento, faz o broadcast do payload recebido e pula a conexão do remetente. As duas variantes usam o mesmo caminho de entrega, o que mantém o experimento controlado: a diferença entre Redis e RabbitMQ fica no transporte e não na lógica de fan-out.
+
+Quando o barramento está indisponível, o tratamento de exceção registra um aviso e descarta o evento, e a conexão WebSocket do usuário continua aberta. A decisão evita que a queda do broker derrube todas as conexões de uma vez, o que seria o pior desfecho para quem está usando a aplicação, mas assume que o evento não será reenviado. No RabbitMQ isso limita a garantia \emph{at-least-once}: ela vale para as mensagens que chegaram à fila, e um evento cujo \texttt{publish} falhou antes disso se perde no produtor. O cenário de queda do broker, apresentado no Capítulo~\ref{cap:resultados}, mede justamente esse caso.
+
+As duas implementações são selecionadas por variável de ambiente e expõem a mesma interface, com \texttt{publish()} e a rotina de escuta. O \texttt{RedisBus} usa o cliente assíncrono do Redis e mantém uma conexão de leitura dedicada ao \texttt{SUBSCRIBE}, porque o comando bloqueia a conexão para outros comandos. O \texttt{RabbitMQBus} usa aio-pika, declara a fila da instância na inicialização e mantém um consumidor com \texttt{prefetch\_count=1} e \emph{ack} manual. A Figura~\ref{fig:arquitetura} resume a topologia.
+
+\begin{figure}[htbp]
+  \caption{Topologia do experimento. Os clientes mantêm conexões WebSocket com as
+    instâncias; cada instância publica no barramento e entrega localmente os eventos
+    recebidos. O gerador de carga pode rodar no host ou na mesma rede Docker.}
+  \label{fig:arquitetura}
+  \centering
+  \begin{tikzpicture}[
+      font=\small,
+      box/.style={draw, rounded corners=2pt, align=center,
+                  minimum height=1.05cm, minimum width=2.65cm, fill=blue!5},
+      busbox/.style={draw, rounded corners=2pt, align=center,
+                     minimum height=1.05cm, minimum width=3.15cm, fill=orange!10},
+      arr/.style={-{Latex[length=2mm]}, thick, draw=black!70}
+    ]
+    \node[box] (cli) {Clientes WebSocket\\[-1pt]
+      \footnotesize 120 usuários (Locust)};
+    \node[box, right=1.9cm of cli] (i1) {Instância 1\\[-1pt]
+      \footnotesize FastAPI + WS};
+    \node[box, below=0.35cm of i1] (i2) {Instância 2\\[-1pt]
+      \footnotesize FastAPI + WS};
+    \node[box, below=0.35cm of i2] (i3) {Instância 3\\[-1pt]
+      \footnotesize FastAPI + WS};
+    \node[busbox, right=1.9cm of i2] (bus) {Barramento\\[-1pt]
+      \footnotesize Redis Pub/Sub ou RabbitMQ};
+
+    \draw[arr, <->] (cli) -- (i1) node[midway, above, font=\scriptsize] {WS};
+    \draw[arr, <->] (cli) -- (i2);
+    \draw[arr, <->] (cli) -- (i3);
+    \draw[arr, <->] (i1) -- (bus);
+    \draw[arr, <->] (i2) -- (bus);
+    \draw[arr, <->] (i3) -- (bus);
+  \end{tikzpicture}
+  \par\smallskip
+  \fonte{elaborada pelo autor.}
+\end{figure}
+
+O ambiente de execução é definido em Docker Compose~\cite{dockercompose}. Cada instância da aplicação roda em um contêiner próprio, com \texttt{INSTANCE\_ID} explícito, e o Redis ou o RabbitMQ fica em um contêiner dedicado, na mesma rede virtual. No cenário principal o gerador também roda em contêiner, na mesma rede, e aponta para as instâncias pelo nome do serviço na porta 8000 e pelo caminho \texttt{/ws/message}; isso retira o encaminhamento de portas do host do caminho medido. Nos cenários de controle e de curva de carga o gerador roda no host, para comparar os dois caminhos.
+
+As configurações de 6 instâncias usam a mesma pilha, apenas com três réplicas a mais e com os usuários redistribuídos entre elas. A distribuição de conexões foi conferida pela API de contagem de usuários de cada instância antes das execuções válidas; a versão anterior do gerador concentrava conexões na primeira instância, porque cada processo reiniciava o \emph{round-robin} na primeira URL, e os números daquele período foram descartados.
+
+\chapter{Metodologia}\label{cap:metodologia}
+
+\section{Carga e métricas}
+
+Cada usuário virtual abre uma conexão WebSocket e envia uma mensagem JSON por segundo. O payload leva um número de sequência monotônico por remetente e o instante de envio, e com esses dois campos o cliente que recebe consegue detectar lacunas na sequência e calcular a latência ponta a ponta sem consultar o servidor. O cenário principal usa 120 usuários, 1~mensagem/s por usuário, 12 processos do Locust~\cite{locust} e 2~min de duração. Com essa configuração a taxa oferecida ficou em 114,4--114,5~mensagens/s, cerca de 95\% do alvo, e o total de entregas em torno de 13,4~mil/s, próximo das 14.280 entregas/s previstas pela Equação~\eqref{eq:total}.
+
+O gerador registra quatro métricas, descritas a seguir.
+
+\begin{itemize}
+  \item \textbf{envio}: número de mensagens escritas no socket local; contador da
+        taxa oferecida.
+  \item \textbf{latência ponta a ponta}: intervalo entre o \emph{timestamp} do
+        payload e o recebimento por outro cliente; inclui rede, servidor,
+        barramento e fila do cliente de destino.
+  \item \textbf{latência do barramento}: intervalo entre o
+        \texttt{server\_timestamp} do envelope e o recebimento; isola o barramento
+        e a entrega local.
+  \item \textbf{perda e duplicidade}: perda estimada por lacunas na sequência de
+        cada remetente; mensagens repetidas ou fora de ordem são contadas
+        separadamente.
+\end{itemize}
+
+A diferença entre as duas medidas de latência importa para a interpretação. A ponta a ponta é o que o usuário percebe, e por isso é a métrica principal; a do barramento isola o trecho posterior à ingestão e indica se o atraso está no transporte ou na recepção do WebSocket. Nas execuções deste trabalho as duas ficaram praticamente iguais, o que localiza o atraso depois da ingestão, no barramento e na entrega local.
+
+O consumo de CPU e de memória dos contêineres foi amostrado com \texttt{docker stats} em intervalos de aproximadamente um segundo, e as medianas foram calculadas sobre todo o intervalo da execução. Para o RabbitMQ, as filas foram consultadas pela API de gerenciamento, o que permitiu verificar a quantidade de mensagens pendentes e de mensagens não confirmadas durante a carga. O processo gerador foi medido à parte, porque ele divide o host com o servidor: sem essa separação não seria possível dizer quanto do custo vinha do instrumento de medição.
+
+\section{Cenários}
+
+Os experimentos foram agrupados em cinco cenários, cada um respondendo a uma pergunta diferente:
+
+\begin{enumerate}
+  \item Comparação principal: 3 e 6 instâncias, Redis e RabbitMQ, 120 usuários,
+        12 processos, 2 min, três repetições, cliente dentro da rede Docker.
+  \item Controle com cliente no host (WSL, 12 processos).
+  \item Curva de carga: Redis, 3 instâncias, 120 usuários, taxas de 0,25; 0,5; 1
+        e 2 mensagens/s por usuário.
+  \item Queda do broker: Redis (20 usuários, 60 s, reinício aos 20 s) e RabbitMQ
+        (20 usuários, 90 s, reinício aos 30 s).
+  \item Teto do gerador: 120 usuários em um único processo do Locust.
+\end{enumerate}
+
+O primeiro grupo responde à pergunta central do trabalho e é o único com três repetições por configuração. Os outros isolam um fator por vez. O controle com o cliente no host mede o custo do caminho de rede e do encaminhamento de portas, e foi o que mostrou que a comparação principal precisava do gerador dentro da rede. A curva de carga descreve a forma da resposta do Redis antes de o gerador saturar. A queda do broker mede o mecanismo de perda de cada barramento, que é justamente onde as duas semânticas se separam. O teto do gerador existe para documentar o limite do instrumento e deixar registrado qual ponto da curva não deve ser lido como capacidade do servidor.
+
+\section{Ambiente e tratamento estatístico}
+
+Os experimentos rodaram em um host Windows~11 com 6 núcleos físicos e 12 \emph{threads}, usando Docker Desktop. A imagem da aplicação usa Python~3.11 e as dependências do desenvolvimento; o Redis~7 e o RabbitMQ~4, com o plugin de gerenciamento, rodam em contêineres dedicados. O gerador usa Locust~2.47.0~\cite{locust} e \texttt{websocket-client}~1.9.2. O tráfego é HTTP e WebSocket sem TLS, em uma rede local virtual, de modo que os números não incluem o custo de criptografia.
+
+O cenário principal foi repetido três vezes por configuração e o texto reporta a mediana; quando a dispersão é relevante, a faixa observada aparece junto. Não foi aplicado teste de significância formal. Com três execuções em um ambiente compartilhado, um teste daria uma impressão de precisão que os dados não têm, e as diferenças devem ser lidas como evidência operacional. A escolha tem custo: entre as execuções do Redis apareceram variações de 20 a 40~ms no p50, e por isso só foram tratadas como efeito as diferenças que se repetiram nas três repetições. O p99 e o máximo são ainda mais sensíveis a eventos isolados de escalonamento e de \emph{garbage collection}.
+
+\chapter{Resultados}\label{cap:resultados}
+
+\section{Comparação principal}
+
+A Tabela~\ref{tab:principal} traz as medianas de três execuções com o gerador dentro da rede Docker. Com 3 instâncias, o Redis ficou em p50 de 97~ms, p95 de 210~ms e p99 de 240~ms, e o RabbitMQ em 150, 260 e 320~ms. Ao dobrar para 6 instâncias, o Redis caiu para 60~ms de p50 e 180~ms de p95, enquanto o RabbitMQ continuou em 150 e 260~ms. A vazão foi praticamente a mesma nos quatro casos, por volta de 13,37~mil entregas/s, e não houve perda, duplicidade nem falha de conexão ou de envio.
+
+A diferença entre os barramentos aparece já com 3 instâncias e é grande o suficiente para não se explicar pela variação entre execuções: o p50 do RabbitMQ é cerca de 1,5 vez o do Redis e o p95 é 1,24 vez maior. Na rede, essa diferença é menor do que a observada com o cliente no host, em que o RabbitMQ chegou a 1,8 vez o p50 do Redis.
+
+Boa parte dela vem do desenho do consumidor. O Redis entrega o evento no mesmo passo em que copia para os inscritos. O RabbitMQ grava a mensagem na fila da instância, espera o consumidor buscar, espera o \emph{ack} e, com \texttt{prefetch\_count=1}, só envia a próxima depois que a anterior foi confirmada. Cada mensagem passa por mais etapas e por mais idas e voltas de rede, e isso pesa no p50 e não apenas na cauda.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Latência ponta a ponta e vazão com o gerador dentro da rede Docker
+    (120 usuários, 12 processos, 2~min; medianas de três execuções; latências em ms).}
+  \label{tab:principal}
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Barramento & Cliente & $K$ & p50 & p95 & p99 & Entregas/s \\
+    \midrule
+    Redis    & rede Docker & 3 & 97  & 210 & 240 & 13.374 \\
+    Redis    & rede Docker & 6 & 60  & 180 & 220 & 13.366 \\
+    RabbitMQ & rede Docker & 3 & 150 & 260 & 320 & 13.374 \\
+    RabbitMQ & rede Docker & 6 & 150 & 260 & 300 & 13.375 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{elaborada pelo autor.}
+  \par\smallskip
+  \begin{minipage}{0.94\linewidth}
+    \footnotesize
+    Nota: a taxa oferecida ficou em 114,4--114,5~mensagens/s. A perda por lacuna, as
+    duplicidades e as falhas de conexão/envio foram zero em todas as execuções. As faixas
+    de p50 observadas foram 97--110~ms (Redis, 3), 42--67~ms (Redis, 6), 150--160~ms
+    (RabbitMQ, 3) e 140--150~ms (RabbitMQ, 6).
+  \end{minipage}
+\end{table}
+
+\section{O efeito do cliente no host}
+
+A Tabela~\ref{tab:host} repete o cenário com o gerador no host, fora da rede Docker. O p50 fica parecido com o da Tabela~\ref{tab:principal}, mas a diferença entre 3 e 6 instâncias praticamente desaparece: o Redis aparece com 96~ms e 75~ms, dentro da faixa observada entre execuções, e o RabbitMQ com 170~ms e 160~ms. O caminho do host acrescenta um piso de dezenas de milissegundos ao p95 e mascara justamente o efeito que o experimento quer medir.
+
+Essa comparação foi o que motivou rodar o gerador dentro da rede. Sem o encaminhamento de portas, a diferença entre 3 e 6 instâncias do Redis aparece com clareza, de 97 para 60~ms; com o cliente no host, a mesma comparação era inconclusiva. Fica o aviso metodológico: parte do que se atribui ao servidor nesse tipo de teste pode ser apenas o caminho entre o gerador e o serviço.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Latência ponta a ponta com o gerador no host (WSL, 12 processos, 120 usuários,
+    2~min; latências em ms). As linhas de 3 instâncias são medianas de três execuções; as de
+    6 instâncias são execuções únicas.}
+  \label{tab:host}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Barramento & $K$ & p50 & p95 & p99 & Entregas/s \\
+    \midrule
+    Redis    & 3 & 96  & 180 & 210 & 13.374 \\
+    Redis    & 6 & 75  & 160 & 190 & 13.366 \\
+    RabbitMQ & 3 & 170 & 310 & 360 & 13.374 \\
+    RabbitMQ & 6 & 160 & 290 & 350 & 13.375 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{elaborada pelo autor.}
+\end{table}
+
+\section{Escala horizontal e custo por instância}
+
+O comportamento de escala depende do barramento. No Redis, dobrar o número de instâncias divide pela metade as entregas por instância (de cerca de 4.458/s para 2.229/s) e o p50 cai de 97 para 60~ms. No RabbitMQ, a mesma divisão de trabalho deixa a latência onde estava, em 150/260~ms.
+
+A explicação está no custo fixo que cada instância acrescenta ao barramento. No Redis, a instância apenas se inscreve no canal e replica o que recebe, e o broker não guarda estado por instância. No RabbitMQ, cada instância declara uma fila durável, mantém um consumidor com \texttt{prefetch} e troca confirmações com o broker, e a réplica nova é uma estrutura a mais para o broker gerenciar. Distribuir o fan-out em mais instâncias diminui o trabalho de entrega de cada uma, mas aumenta o trabalho de roteamento e de confirmação no broker, e o saldo foi nulo.
+
+A Tabela~\ref{tab:cpu} resume o consumo. A CPU somada das instâncias do RabbitMQ subiu de 65,1\% para 85,8\% quando o número de réplicas dobrou, enquanto a do Redis ficou praticamente parada, de 52,6\% para 57,0\%. O broker do Redis trabalha em 1,4--2,0\% de um núcleo; o do RabbitMQ tem mediana de 20--35\% e p95 entre 227\% e 267\%, ou seja, mais de dois núcleos em rajada, com 105--108~MiB de memória contra 5--6~MiB.
+
+O dado que mais pesa, porém, não é a diferença entre os barramentos e sim o tamanho do gerador: de 2,05 a 2,40 núcleos em todas as configurações, mais que a soma das instâncias da aplicação em três dos quatro casos. Em um host de 6 núcleos físicos isso significa que o instrumento de medição é o maior consumidor isolado e que ele disputa processador com o sistema que deveria medir. Os valores absolutos de latência, portanto, carregam a contenção que o próprio gerador provoca.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Consumo de CPU e memória no cenário principal (amostragem de ~1~s; medianas;
+    CPU em \% de um núcleo; memória em MiB).}
+  \label{tab:cpu}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Cenário & App/inst. & App total & Broker med. & Broker p95 & Broker MiB & Gerador \\
+    \midrule
+    Redis, 3    & 17,5 & 52,6 & 1,4  & 4,1   & 5,7   & 2,05 \\
+    Redis, 6    & 9,5  & 57,0 & 2,0  & 4,8   & 5,1   & 1,93 \\
+    RabbitMQ, 3 & 21,7 & 65,1 & 20,0 & 226,8 & 104,7 & 2,40 \\
+    RabbitMQ, 6 & 14,4 & 85,8 & 35,2 & 267,2 & 108,0 & 2,19 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{elaborada pelo autor.}
+  \par\smallskip
+  \begin{minipage}{0.94\linewidth}
+    \footnotesize
+    Nota: a memória das instâncias da aplicação ficou em ~48,5~MiB por instância (pico
+    ~62~MiB); o contêiner do gerador usou ~186~MiB. A coluna ``Gerador'' está em núcleos
+    (por exemplo, 2,05 = 205\% de CPU). O broker do RabbitMQ tem CPU em rajadas: a mediana
+    é baixa, mas o p95 chega a 227--267\%.
+  \end{minipage}
+\end{table}
+
+\section{Curva de carga}
+
+A Tabela~\ref{tab:curva} mostra a curva de carga do Redis com 3 instâncias e o cliente no host. Nas duas primeiras linhas a latência cresce devagar: 14~ms de p50 com 3,4~mil entregas/s e 39~ms com 6,7~mil. Entre 6,7~mil e 13,4~mil entregas/s há um joelho, e o p50 salta para 96~ms. Daí em diante a curva vira platô, porque com 26,8~mil entregas/s o p50 fica em 99~ms e o p95 em 190~ms.
+
+O platô não deve ser lido como capacidade máxima do Redis. No ponto de 2~mensagens/s o gerador já está perto do limite, e o cliente no host contribui com o seu próprio custo, então a curva mistura a saturação do servidor com a do instrumento. O que ela mostra de confiável é a forma: o Redis responde bem até certo ponto e depois passa a acumular fila, sem queda abrupta de vazão.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Curva de carga do Redis com 3 instâncias, 120 usuários e cliente no host
+    (latências em ms). Cada linha é uma execução.}
+  \label{tab:curva}
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    Taxa (msg/s) & Oferecidas/s & Entregas/s & p50 & p95 & p99 \\
+    \midrule
+    0,25 & 28,9  & 3.363  & 14 & 36  & 46  \\
+    0,50 & 57,5  & 6.701  & 39 & 86  & 110 \\
+    1,00 & 114,4 & 13.374 & 96 & 180 & 210 \\
+    2,00 & 229,6 & 26.765 & 99 & 190 & 210 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{elaborada pelo autor.}
+\end{table}
+
+\section{Perda sob indisponibilidade do broker}
+
+A Tabela~\ref{tab:restart} compara os dois barramentos quando o broker é reiniciado no meio da carga. No Redis, 1.094 entregas foram perdidas, 5,0\% do total esperado, sem nenhuma falha de conexão ou de envio, e a latência máxima chegou a 4,1~s no momento da reconexão. No RabbitMQ, 3.800 entregas foram perdidas, 11,4\%, também sem falhas de conexão ou envio; as filas duráveis sobreviveram, os consumidores voltaram sozinhos e o backlog drenou para zero. Não houve duplicata observada nessa execução, apesar de a semântica \emph{at-least-once} permitir.
+
+As porcentagens não são comparáveis entre si e a nota da tabela explica por quê: cada publicação que falha custa $N-1$ entregas, porque o evento ia para os outros 19 usuários, e as 3.800 entregas do RabbitMQ correspondem a exatamente 200 publicações, enquanto as 1.094 do Redis correspondem a cerca de 58, o equivalente a 2,9~s a 20~mensagens/s. A diferença entre 5,0\% e 11,4\% vem da duração da indisponibilidade, que foi maior no RabbitMQ, e não da fila durável.
+
+O que se compara é o mecanismo. O Redis perde tudo o que foi publicado na janela em que a conexão de \texttt{SUBSCRIBE} estava caída, porque não há onde guardar. O RabbitMQ preserva o que já estava na fila; a perda dele vem de outro lugar, das publicações que falharam enquanto o broker estava fora e que o produtor descartou. A decisão de manter a conexão do usuário viva e descartar o evento transforma uma falha de infraestrutura em perda silenciosa de mensagens, e não em queda de conexão.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comportamento sob reinicialização do broker (20 usuários; latência máxima em
+    ms, exceto quando indicado).}
+  \label{tab:restart}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Métrica & Redis & RabbitMQ \\
+    \midrule
+    Duração da carga          & 60 s             & 90 s \\
+    Reinicialização           & aos 20 s         & aos 30 s \\
+    Mensagens enviadas        & 1.170            & 1.770 \\
+    Mensagens recebidas       & 20.736           & 29.444 \\
+    Perda por lacuna          & 1.094 (5,0\%)    & 3.800 (11,4\%) \\
+    Falhas de conexão/envio   & 0 / 0            & 0 / 0 \\
+    Latência máxima           & 4,1 s            & 87 ms \\
+    Filas após a recuperação  & ---              & 0 (drenadas) \\
+    \bottomrule
+  \end{tabular}
+  \fonte{elaborada pelo autor.}
+  \par\smallskip
+  \begin{minipage}{0.94\linewidth}
+    \footnotesize
+    Nota: as porcentagens não são diretamente comparáveis, porque o tempo de indisponibilidade
+    do RabbitMQ foi maior. A perda em entregas é $p \times (N-1)$, onde $p$ é o número de
+    publicações que falharam e $N=20$ é o número de usuários: 200~$\times$~19~=~3.800 no
+    RabbitMQ; no Redis, 1.094~/~19 $\approx$~58 publicações, cerca de 2,9~s a 20~mensagens/s.
+    O travessão na coluna do Redis indica que ele não mantém fila. O mecanismo é o que se
+    compara: o Redis perde a janela de reconexão; o RabbitMQ preserva o que já estava na fila,
+    mas o produtor descarta o evento quando o \texttt{publish} falha.
+  \end{minipage}
+\end{table}
+
+\chapter{Discussão}\label{cap:discussao}
+
+Os resultados apontam um compromisso claro. O Redis é mais rápido e escala melhor no fan-out: com 6 instâncias, o p50 caiu para 60~ms e o p95 para 180~ms, contra 150 e 260~ms do RabbitMQ. O custo de CPU também é muito menor, com o broker em 1,4--2,0\% de um núcleo contra 20--35\% de mediana e picos acima de 200\% no RabbitMQ. Em troca, o Redis não guarda nada: um evento publicado durante uma queda do broker não existe mais quando ele volta, e a conexão de \texttt{SUBSCRIBE} que reabre não recebe o que perdeu.
+
+Para aplicações em que perder um evento ocasional é aceitável, como presença de usuário, indicador de digitação e atualização efêmera de estado, o Redis resolve com menos código, menos CPU e menos latência, e a vantagem cresce quando o número de instâncias aumenta. Para cargas em que a entrega é requisito, como confirmação de pedido e notificação que não pode sumir, o RabbitMQ é a escolha natural, desde que a latência adicional caiba no orçamento. O que os dados não sustentam é a ideia de que mais instâncias resolvem a latência do RabbitMQ: no cenário medido, três réplicas a mais não mudaram nada.
+
+Há um efeito de segunda ordem na escolha. Como cada instância do RabbitMQ cria fila e consumidor, o custo cresce junto com o número de réplicas, o que encarece a escala horizontal do lado do broker. No Redis o custo do broker fica praticamente constante e a escala custa apenas mais conexões de \texttt{SUBSCRIBE}.
+
+A garantia fim a fim é o ponto mais delicado da comparação. O RabbitMQ garante \emph{at-least-once} para as mensagens que chegam à fila, e a fila durável cumpriu esse papel no experimento. O produtor do protótipo, porém, descarta o evento quando o \texttt{publish} falha, e foi isso que produziu as 3.800 entregas perdidas. Para ter \emph{at-least-once} de ponta a ponta seria necessário um mecanismo de \emph{outbox}, uma confirmação de publicação do lado do produtor ou retentativa com fila local. A mesma observação vale para o Redis: a semântica \emph{at-most-once} é o que se espera dele, e escolhê-lo para uma carga que exige entrega é erro de projeto, não limitação do experimento.
+
+O gerador consumiu cerca de dois núcleos em todas as configurações e foi o maior consumidor isolado na maior parte delas. Isso tem duas consequências. A primeira é que os valores absolutos de latência são um limite superior para o servidor: parte do tempo medido é fila do processo Locust e disputa de CPU no host, não trabalho do servidor. A segunda é que a capacidade máxima do servidor não foi medida, e para isso o gerador teria de rodar em outra máquina. A comparação entre Redis e RabbitMQ continua válida em termos relativos, porque os dois enfrentaram a mesma carga, o mesmo host e o mesmo cliente.
+
+\chapter{Ameaças à validade}\label{cap:ameacas}
+
+\section{Validade interna}
+
+Gerador, servidor e broker compartilharam o mesmo host e a mesma máquina virtual do Docker Desktop, e o gerador sozinho consumia cerca de dois núcleos. Isso adiciona fila e contenção ao sistema medido e afeta todos os números absolutos. As execuções duraram 2~min e foram repetidas três vezes no cenário principal, e variação térmica, ordem de execução e outros processos do host podem ter influenciado. A CPU do broker do RabbitMQ é especialmente variável, com mediana de 20--35\% e p95 acima de 200\%, o que faz da amostragem de 1~s uma aproximação grosseira do pico real. O p99 e o máximo são sensíveis a eventos isolados de escalonamento e de \emph{garbage collection}.
+
+\section{Validade externa}
+
+O cenário usa 120 usuários, payload JSON pequeno, um único broker e nenhum TLS, autenticação, compressão ou \emph{backpressure} por conexão. Redes de produção, payloads maiores, reconexões frequentes e múltiplos brokers podem produzir resultados diferentes, e é razoável esperar que o RabbitMQ piore mais com payload maior, porque cada mensagem é gravada e confirmada. O protótipo também não impõe limite de fila por conexão, então um cliente lento acumula frames no buffer de saída; um sistema real precisaria decidir o que fazer com ele, e essa decisão altera a latência dos demais usuários.
+
+\section{Validade de constructo}
+
+A latência ponta a ponta inclui a fila e o processamento no cliente de destino, e não apenas o servidor. A inclusão é proposital, porque é o que o usuário percebe, mas significa que o número mede o sistema inteiro e não a aplicação isolada. A perda é estimada por lacunas na sequência de cada remetente, o que detecta mensagem ausente mas não distingue se ela se perdeu no produtor, no barramento ou na entrega local. Mensagens repetidas ou fora de ordem foram contadas em separado, mas o experimento não usa um identificador global que sobreviva a uma retentativa, então duplicatas de outra origem não seriam detectadas. A latência do barramento usa o \texttt{server\_timestamp} gravado pela instância de origem, o que faz dela uma medida do barramento mais entrega local, e não do barramento isolado.
+
+\section{Mitigações}
+
+Algumas decisões reduziram esses riscos. Rodar o gerador dentro da rede Docker retirou o encaminhamento de portas do caminho medido. A distribuição \emph{round-robin} entre instâncias foi corrigida e conferida antes dos números finais, porque a versão anterior concentrava conexões na primeira instância. O cenário principal foi repetido três vezes e a perda foi normalizada pelo número de publicações que falharam. Os CSVs brutos e o código do gerador ficaram disponíveis para reanálise, o que permite refazer qualquer cálculo do texto a partir dos dados. O que mais fortaleceria o estudo seria um gerador em outra máquina, execuções mais longas, mais repetições e um segundo broker para comparar o efeito da replicação do barramento.
+
+\chapter{Considerações finais}\label{cap:conclusao}
+
+Este trabalho comparou Redis Pub/Sub e RabbitMQ como barramento de eventos para um servidor WebSocket em FastAPI escalado horizontalmente, com o objetivo de medir o compromisso entre latência, escala e garantia de entrega no fan-out entre instâncias. A pergunta que orientou os experimentos foi quanto cada barramento custa em latência e o que ele devolve em durabilidade, e como esse custo se comporta quando o número de instâncias dobra.
+
+Com 120 usuários e o gerador dentro da rede Docker, o Redis apresentou p50 de 97~ms e p95 de 210~ms com 3 instâncias, e caiu para 60~ms e 180~ms ao passar para 6. O RabbitMQ ficou em 150/260~ms nas duas configurações e não se beneficiou da escala. O consumo de CPU do Redis foi cerca de uma ordem de grandeza menor, e o RabbitMQ preservou as mensagens enfileiradas durante a reinicialização do broker, ao custo de maior latência e de um produtor que descarta o evento quando a publicação falha.
+
+A escolha, portanto, depende do requisito dominante. Para fan-out efêmero, de baixa latência e alta taxa, o Redis é a opção mais adequada. Para entrega durável, com confirmação e recuperação do broker, o RabbitMQ é mais apropriado, desde que a latência adicional seja aceitável e o produtor implemente uma garantia fim a fim.
+
+As limitações vêm do ambiente de medição: um único host, um único broker, execuções de 2~min e um gerador que consome dois núcleos e disputa CPU com o sistema medido. Os valores absolutos, por isso, são um limite superior e não uma medida de capacidade. Trabalhos futuros poderiam repetir o experimento com o gerador em uma máquina dedicada, aumentar a duração e o número de repetições, variar o tamanho do payload e o número de conexões, impor \emph{backpressure} por conexão e introduzir TLS e autenticação. Do lado das alternativas, vale comparar Redis Streams, NATS e Kafka, além de múltiplos brokers e partições, que ficaram fora do escopo deste trabalho.
+
+\section*{DISPONIBILIDADE}
+
+O protótipo, o gerador de carga e os dados brutos estão no repositório público do projeto no GitHub, em \url{https://github.com/LuizzDutra/message_bus_complexas_2026} (acesso em 6 dez. 2026). O gerador fica em \texttt{loadtest/}, com as funções puras separadas para teste, e os CSVs em \texttt{results/}. O comando a seguir sobe a aplicação e roda o cenário principal com o gerador dentro da rede Docker:
+
+\begin{quote}
+\small\raggedright
+\texttt{docker compose up -d -{}-build}\\
+\texttt{docker compose -{}-profile loadtest run -{}-rm -T loadtest -{}-headless -u 120
+-r 10 -t 2m -{}-processes 12 -{}-csv results/in-docker -{}-only-summary}
+\end{quote}
+
+\renewcommand{\bibname}{REFERÊNCIAS}
+
+\postextual
+
+\bibliography{paper}
+
+\end{document}
