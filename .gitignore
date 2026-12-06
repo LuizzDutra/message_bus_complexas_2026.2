@@ -17,3 +17,8 @@ htmlcov/
 
 
 /.reasonix/
+
+#Tex
+*.aux
+*.out
+*synctex.gz
